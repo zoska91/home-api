@@ -9,6 +9,7 @@ authors = [
 requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.165.0",
+    "pydantic-settings>=2.16.4",
     "uvicorn>=0.55.0",
 ]
 
@@ -22,7 +23,9 @@ build-backend = "uv_build"
 [dependency-groups]
 dev = [
     "mypy>=2.4.1",
+    "ruff>=0.17.7",
 ]
 
 [tool.mypy]
-strict=true
+strict = true
+plugins = ["pydantic.mypy"]
