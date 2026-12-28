@@ -1,3 +1,4 @@
+import uuid
 from datetime import datetime
 
 from sqlalchemy import DateTime, ForeignKey, func
@@ -9,7 +10,7 @@ from home_api.db import Base
 class User(Base):
     __tablename__ = "users"
 
-    id: Mapped[int] = mapped_column(primary_key=True)
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True)
     username: Mapped[str] = mapped_column(unique=True)
     is_admin: Mapped[bool] = mapped_column(default=False)
     is_ai: Mapped[bool] = mapped_column(default=False)
@@ -32,7 +33,7 @@ class Permission(Base):
 class UserPermission(Base):
     __tablename__ = "user_permissions"
 
-    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), primary_key=True)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"), primary_key=True)
     permission_code: Mapped[str] = mapped_column(
         ForeignKey("permissions.code"), primary_key=True
     )
