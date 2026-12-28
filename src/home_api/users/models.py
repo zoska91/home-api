@@ -16,3 +16,12 @@ class User(Base):
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())
     display_name: Mapped[str | None] = mapped_column()
     avatar: Mapped[str | None] = mapped_column()
+    email: Mapped[str | None] = mapped_column(unique=True)
+    google_id: Mapped[str | None] = mapped_column(unique=True)
+
+
+class Permission(Base):
+    __tablename__ = "permissions"
+
+    code: Mapped[str] = mapped_column(unique=True, primary_key=True)
+    description: Mapped[str] = mapped_column()
