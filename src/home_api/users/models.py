@@ -10,7 +10,9 @@ from home_api.db import Base
 class User(Base):
     __tablename__ = "users"
 
-    id: Mapped[uuid.UUID] = mapped_column(primary_key=True)
+    id: Mapped[uuid.UUID] = mapped_column(
+        primary_key=True, server_default=func.uuidv7()
+    )
     username: Mapped[str] = mapped_column(unique=True)
     is_admin: Mapped[bool] = mapped_column(default=False)
     is_ai: Mapped[bool] = mapped_column(default=False)
@@ -36,4 +38,7 @@ class UserPermission(Base):
     user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"), primary_key=True)
     permission_code: Mapped[str] = mapped_column(
         ForeignKey("permissions.code"), primary_key=True
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
     )
